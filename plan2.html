@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIT x CTW/G123 — Plan 2: Joint Verification</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#f7f7f8;color:#1d1d1f;line-height:1.75;-webkit-font-smoothing:antialiased;counter-reset:sec}
+.doc{max-width:780px;margin:0 auto;padding:48px 56px}
+@media(max-width:640px){.doc{padding:28px 20px}}
+.doc-header{text-align:center;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid #e5e5e5}
+.doc-header .logo{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:#86868b;margin-bottom:20px}
+.doc-header h1{font-size:1.65rem;font-weight:700;color:#1d1d1f;line-height:1.3}
+.doc-header h1 em{font-style:normal;font-weight:400;font-size:1.1rem;color:#86868b;display:block;margin-top:6px}
+.doc-header .date{font-size:.8rem;color:#afafaf;margin-top:12px}
+h2{font-size:1.05rem;font-weight:700;color:#1d1d1f;margin:36px 0 14px;padding-bottom:8px;border-bottom:1px solid #eaeaea;counter-increment:sec}
+h2::before{content:counter(sec) ". ";color:#86868b;font-weight:400}
+h2 .en{font-weight:400;font-size:.85rem;color:#86868b;margin-left:8px}
+h3{font-size:.95rem;font-weight:600;color:#1d1d1f;margin:20px 0 8px}
+h3 .en{font-weight:400;font-size:.82rem;color:#86868b;margin-left:6px}
+p{margin:8px 0;font-size:.9rem;color:#333}
+ul{margin:8px 0 8px 20px}
+li{margin:5px 0;font-size:.9rem;color:#333;list-style:none;position:relative;padding-left:16px}
+li::before{content:"·";position:absolute;left:0;color:#86868b;font-weight:700}
+ol{margin:8px 0 8px 24px}
+ol li{list-style:decimal;padding-left:8px}
+ol li::before{display:none}
+.card-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:18px 20px}
+.card strong{display:block;font-size:.88rem;margin-bottom:4px;color:#1d1d1f}
+.card span{font-size:.82rem;color:#666}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tag{display:inline-block;padding:4px 12px;border-radius:6px;font-size:.78rem;font-weight:500}
+.tag-blue{background:#e8f0fe;color:#1a73e8}
+.tag-green{background:#e6f4ea;color:#137333}
+.tag-red{background:#fce8e6;color:#c5221f}
+.tag-gray{background:#f1f3f4;color:#666}
+.tag-purple{background:#f3e8fd;color:#9334e6}
+.box{background:#f9f9fb;border:1px solid #e8e8ed;border-radius:10px;padding:20px 24px;margin:14px 0;font-size:.88rem;color:#444;line-height:1.8}
+.box.warn{background:#fffbf0;border-color:#f5e6c8}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:14px 0}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.col-title{font-weight:700;font-size:.88rem;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.85rem}
+th{background:#f5f5f7;padding:10px 14px;text-align:left;font-weight:600;border-bottom:2px solid #ddd;font-size:.82rem}
+td{padding:10px 14px;border-bottom:1px solid #eee;vertical-align:top}
+.tier{display:inline-block;padding:2px 10px;border-radius:4px;font-size:.75rem;font-weight:700;color:#fff;margin-right:6px}
+.t1{background:#137333}.t2{background:#1a73e8}.t3{background:#9334e6}.t4{background:#e37400}
+.status-panel{background:#fff;border:1px solid #e5e5e5;border-radius:10px;overflow:hidden;max-width:480px;margin:16px auto}
+.status-row{display:flex;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #f0f0f0;font-size:.88rem}
+.status-row:last-child{border:none}
+.status-row .label{color:#86868b}
+.status-ok{color:#137333;font-weight:600}
+.status-warn{color:#e37400;font-weight:600}
+.status-val{color:#9334e6;font-weight:600}
+.faq{margin:14px 0}
+.faq-q{font-weight:700;font-size:.9rem;margin-top:16px;color:#1d1d1f}
+.faq-a{font-size:.88rem;color:#555;margin-bottom:10px}
+.doc-footer{text-align:center;margin-top:48px;padding-top:24px;border-top:1px solid #e5e5e5;font-size:.75rem;color:#afafaf}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<div class="doc-header">
+<div class="logo">BIT × CTW / G123</div>
+<h1>合作页面方案二：联名验证活动版<span class="en">Plan 2: Joint Verification Activity</span></h1>
+<div class="date">2026-05-05</div>
+</div>
+
+<h2>方案定位 <span class="en">Positioning</span></h2>
+<p>本方案用于 BIT 与 CTW/G123 合作的完整活动版本。页面性质为 <strong>BIT x G123 联名验证活动页 / CTW 股东福利核验页</strong>。</p>
+<p>用户进入活动页后，可分别完成 G123 账号登录与 BIT 账号授权。系统根据双方最终确认的活动规则，核验用户的账户状态、KYC 状态、活动参与情况及符合条件的 CTW 股东福利等级，并向符合条件的用户发放 G123 游戏 credit、道具或一次性兑换码。</p>
+<div class="box warn">该版本需要双方进一步确认法律合规口径、奖励内容、技术接口、数据处理方式及上线地区。</div>
+
+<h2>合作目标 <span class="en">Objectives</span></h2>
+<ul>
+<li>将 G123 玩家与 BIT 账户体系连接起来，提升 BIT 注册、KYC、入金及账户激活</li>
+<li>为 CTW 已持股用户提供可核验、可领取的 G123 游戏权益</li>
+<li>通过联名活动提升 G123 玩家对 CTW 上市公司身份及公开信息的认知</li>
+<li>建立 BIT 与 CTW/G123 的长期资源互换、账户验证和奖励发放合作机制</li>
+</ul>
+
+<h2>用户路径 <span class="en">User Journey</span></h2>
+<ol>
+<li>用户从 G123 游戏内入口、CTW/G123 官方渠道或 BIT 活动入口进入联名活动页</li>
+<li>用户登录并绑定 G123 账号</li>
+<li>用户授权 BIT 账号，用于核验账户状态、KYC、入金、交易或 CTW 持仓信息</li>
+<li>系统根据双方确认的活动规则判断用户符合的福利等级</li>
+<li>用户领取 G123 credit、游戏道具、礼包或一次性兑换码</li>
+<li>双方后台记录领取状态、活动转化数据和异常复核状态</li>
+</ol>
+
+<h2>页面主标题建议 <span class="en">Headline Options</span></h2>
+<h3>推荐标题 <span class="en">Recommended</span></h3>
+<p style="font-size:1.05rem;font-weight:600;color:#1d1d1f">BIT x G123 股东福利计划<br><span style="font-weight:400;font-size:.85rem;color:#86868b">BIT x G123 Shareholder Rewards Program</span></p>
+<h3>备选标题 <span class="en">Alternatives</span></h3>
+<ul>
+<li>连接你的 G123 与 BIT 账户，查看可领取福利</li>
+<li>G123 玩家股东福利中心</li>
+<li>BIT x G123 联名活动：账户验证与权益领取</li>
+</ul>
+
+<h2>首屏内容 <span class="en">Above the Fold</span></h2>
+<h3>Headline</h3>
+<p style="font-weight:600">连接 G123 与 BIT，查看你的专属福利</p>
+<h3>Subheadline</h3>
+<p>完成 G123 与 BIT 账户授权后，系统将根据活动规则核验账户状态及符合条件的 CTW 股东福利等级。符合条件的用户可领取 G123 游戏 credit、限定道具或专属礼包。具体权益以活动规则及双方最终确认为准。</p>
+<h3>CTA 按钮</h3>
+<div class="tag-row">
+<span class="tag tag-purple">绑定 G123 账号</span>
+<span class="tag tag-purple">授权 BIT 验证</span>
+<span class="tag tag-gray">查看活动规则</span>
+</div>
+<div class="box warn" style="margin-top:12px">
+<strong>首屏提示：</strong>本活动不构成投资建议。是否购买、出售或持有任何证券，均由用户基于自身判断和风险承受能力独立决定。
+</div>
+
+<h2>页面模块 <span class="en">Page Modules</span></h2>
+
+<h3>模块一：活动如何运作 <span class="en">How It Works</span></h3>
+<p style="font-weight:600">3 步查看你的可领取福利</p>
+<ol>
+<li><strong>登录 G123：</strong>确认 G123 账号、游戏区服与奖励领取资格</li>
+<li><strong>授权 BIT 验证：</strong>授权 BIT 核验账户状态、KYC、活动参与情况或 CTW 持仓信息</li>
+<li><strong>领取 G123 福利：</strong>符合规则后，系统发放 credit、道具或一次性兑换码</li>
+</ol>
+<h3>交互状态 <span class="en">UI States</span></h3>
+<ul>
+<li>未完成 G123 登录：按钮显示「先绑定 G123」</li>
+<li>未完成 BIT 授权：按钮显示「前往 BIT 授权」</li>
+<li>条件未满足：显示「查看下一步」</li>
+<li>条件满足：显示「领取福利」</li>
+<li>异常待复核：显示「审核中」</li>
+</ul>
+
+<h3>模块二：福利等级 <span class="en">Reward Tiers</span></h3>
+<p style="font-size:.82rem;color:#86868b;margin-bottom:12px">以下为页面结构建议，具体门槛、奖励内容需双方最终确认</p>
+<table>
+<tr><th>等级</th><th>资格条件</th><th>G123 福利（待确认）</th><th>按钮</th></tr>
+<tr>
+<td><span class="tier t1">L1</span>新用户福利</td>
+<td>完成 G123 绑定 + BIT 注册/开户<br><small style="color:#86868b">也可调整为仅注册领取</small></td>
+<td>G123 全平台 $10 等值 credit 或新手礼包</td>
+<td><span class="tag tag-blue">领取新手福利</span></td>
+</tr>
+<tr>
+<td><span class="tier t2">L2</span>账户激活</td>
+<td>完成美股账户激活，或完成双方确认的活动任务<br><small style="color:#86868b">是否使用"首笔CTW相关交易"需确认</small></td>
+<td>限定道具包、抽卡券、角色道具或皮肤</td>
+<td><span class="tag tag-blue">查看资格</span></td>
+</tr>
+<tr>
+<td><span class="tier t3">L3</span>股东福利</td>
+<td>经 BIT 验证，CTW 持仓市值 ≥ <strong>$10,000</strong></td>
+<td>稀有限定皮肤 + 高阶抽卡 + 月度 VIP 道具礼盒</td>
+<td><span class="tag tag-purple">验证股东等级</span></td>
+</tr>
+<tr>
+<td><span class="tier t4">L4</span>高阶股东</td>
+<td>经 BIT 验证，CTW 持仓市值 ≥ <strong>$100,000</strong></td>
+<td>终极股东礼包 + 专属头像框/身份标识 + 1v1 服务通道</td>
+<td><span class="tag tag-purple">验证高阶等级</span></td>
+</tr>
+</table>
+<div class="box">
+<strong>页面表达建议：</strong><br>
+• 使用「验证」「查看资格」「领取福利」等中性按钮<br>
+• L3/L4 表述为「已持股股东福利」，不表述为「购买奖励」<br>
+• L2 条件建议由双方合规团队确认后再决定是否与 CTW 交易动作关联
+</div>
+
+<h3>模块三：社区奖池 <span class="en">Community Pool</span> <span class="tag tag-gray" style="font-size:.7rem;vertical-align:middle">可选</span></h3>
+<p>双方可根据资源互换安排设置限时社区奖池。奖池可用于提升用户参与度，具体形式可为 G123 credit、限定道具、抽卡券、游戏礼包或一次性兑换码。</p>
+<div class="box">活动期间，符合活动规则的用户可参与 G123 游戏权益奖池。奖池形式、总预算、分配方式、资格条件及地区限制以双方最终活动规则为准。</div>
+<p style="font-size:.82rem;color:#86868b"><strong>待确认：</strong>奖池是否与 CTW 股东福利等级相关 · 预算来源与结算方式 · 是否使用 BIT 渠道合作奖励 · 自动到账 or 兑换码领取</p>
+
+<h3>模块四：账户验证状态面板 <span class="en">Status Panel</span></h3>
+<div class="status-panel">
+<div class="status-row"><span class="label">G123 账号</span><span class="status-ok">✓ 已绑定</span></div>
+<div class="status-row"><span class="label">BIT 账号</span><span class="status-ok">✓ 已授权</span></div>
+<div class="status-row"><span class="label">KYC 状态</span><span class="status-ok">✓ 已完成</span></div>
+<div class="status-row"><span class="label">活动资格</span><span class="status-val">L3 股东福利</span></div>
+<div class="status-row"><span class="label">奖励状态</span><span class="status-warn">⏳ 可领取</span></div>
+<div class="status-row"><span class="label">数据更新</span><span style="color:#86868b;font-size:.82rem">2026-05-05 12:00</span></div>
+</div>
+
+<h3>模块五：FAQ</h3>
+<div class="faq">
+<div class="faq-q">Q：我必须购买 CTW 股票才能参加吗？</div>
+<div class="faq-a">是否购买、出售或持有任何证券均由用户自主决定。本活动的具体资格条件以最终规则为准，页面信息不构成投资建议。</div>
+<div class="faq-q">Q：为什么需要授权 BIT？</div>
+<div class="faq-a">授权用于核验活动资格，例如账户状态、KYC、活动参与情况或符合条件的股东福利等级。双方仅在活动所需范围内处理数据。</div>
+<div class="faq-q">Q：奖励什么时候到账？</div>
+<div class="faq-a">自动发放的 credit 或道具通常会在资格确认后到账；一次性兑换码可在页面领取。异常情况可能需要人工复核。</div>
+<div class="faq-q">Q：我的地区能参加吗？</div>
+<div class="faq-a">活动受地区、账户服务可用性、法律法规及平台规则限制。建议首期选择一个目标地区进行试点，再根据数据和合规反馈扩展。</div>
+</div>
+
+<h3>模块六：风险提示 <span class="en">Risk Disclosure</span></h3>
+<div class="box warn">
+本活动由 BIT 与 CTW/G123 根据最终活动规则共同提供。页面内容仅用于介绍活动流程、账户验证及游戏权益领取方式，不构成证券、数字资产、投资、税务或法律建议，也不构成购买、出售或持有任何证券或数字资产的要约、招揽或推荐。证券及数字资产价格可能大幅波动，用户可能损失部分或全部本金。是否开户、入金、交易或持有任何资产，均由用户独立决定。活动资格、奖励内容、地区可用性、发放时间及解释权以双方最终规则为准。
+</div>
+
+<h2>技术需求 <span class="en">Technical Requirements</span></h2>
+<div class="card-row">
+<div class="card">
+<strong style="color:#e37400">BIT 侧</strong>
+<span>
+• OAuth 授权或等效安全认证<br>
+• 账户状态：注册、KYC、地区可用性<br>
+• 活动状态：开户、入金、美股账户激活、交易状态<br>
+• CTW 持仓验证：持仓市值、快照时间、L3/L4 判定<br>
+• 奖励发放记录回传<br>
+• 风控与异常标记
+</span>
+</div>
+<div class="card">
+<strong style="color:#9334e6">CTW/G123 侧</strong>
+<span>
+• G123 账号登录与绑定验证<br>
+• 游戏角色、区服、用户 ID 映射<br>
+• credit、道具或礼包发放接口<br>
+• 一次性兑换码生成、核销与防重复领取<br>
+• 品牌素材、活动规则、多语言文案
+</span>
+</div>
+<div class="card">
+<strong style="color:#137333">双方共建</strong>
+<span>
+• 独立活动 URL<br>
+• 全链路埋点<br>
+• 数据共享报表<br>
+• 反作弊：证件/设备/IP/支付/行为/多账号
+</span>
+</div>
+</div>
+
+<h2>双方需确认事项 <span class="en">Action Items</span></h2>
+<div class="cols">
+<div>
+<div class="col-title" style="color:#9334e6">CTW/G123 侧</div>
+<ul>
+<li>活动名称、CTW ticker、logo 使用方式</li>
+<li>各等级 credit/道具/礼包的具体内容和预算上限</li>
+<li>L1-L4 最终资格条件</li>
+<li>L3/L4 持仓门槛（$10K / $100K 或调整）</li>
+<li>是否需在公告中披露股东福利安排</li>
+<li>首期试点地区和语言版本</li>
+<li>技术接口负责人、测试环境、发放 SLA</li>
+</ul>
+</div>
+<div>
+<div class="col-title" style="color:#e37400">BIT 侧</div>
+<ul>
+<li>美股账户、CTW 交易、KYC 在目标地区的可用性</li>
+<li>持仓快照及授权核验接口能力</li>
+<li>渠道合作奖励规则、触发条件、结算方式</li>
+<li>活动页开发分工（BIT / CTW / 双方共建）</li>
+<li>风险披露、费用、用户协议、隐私政策链接</li>
+<li>面向 CTW/G123 用户的客服承接方式</li>
+</ul>
+</div>
+</div>
+
+<h2>建议上线节奏 <span class="en">Rollout Plan</span></h2>
+<table>
+<tr><th>Phase</th><th>内容</th></tr>
+<tr><td><strong>第 1 阶段</strong><br>规则与合规确认</td><td>双方确认活动名称、资格条件、奖励内容、地区范围、风险披露与数据处理方式</td></tr>
+<tr><td><strong>第 2 阶段</strong><br>技术联调</td><td>完成 G123 与 BIT 双账号授权、资格核验、兑换码或自动发奖、风控和数据报表</td></tr>
+<tr><td><strong>第 3 阶段</strong><br>小流量试点</td><td>选择一个目标地区或部分 G123 流量入口灰度上线，验证用户链路、奖励到账、异常处理和客服压力</td></tr>
+<tr><td><strong>第 4 阶段</strong><br>扩大合作</td><td>根据试点数据优化页面、奖励等级、资源位和投放节奏，逐步扩大至更多用户入口</td></tr>
+</table>
+
+<h2>数据指标 <span class="en">Metrics</span></h2>
+<div class="tag-row">
+<span class="tag tag-gray">G123 → BIT 点击率</span>
+<span class="tag tag-gray">BIT 注册转化</span>
+<span class="tag tag-gray">KYC 完成率</span>
+<span class="tag tag-gray">入金转化</span>
+<span class="tag tag-gray">CTW 股东验证人数</span>
+<span class="tag tag-gray">L1-L4 各等级用户数</span>
+<span class="tag tag-gray">奖励领取率</span>
+<span class="tag tag-gray">奖励成本/有效用户</span>
+<span class="tag tag-gray">异常领取比例</span>
+<span class="tag tag-gray">用户留存</span>
+</div>
+
+<h2>合规表达建议 <span class="en">Compliance Language</span></h2>
+<div class="cols">
+<div>
+<div class="col-title" style="color:#137333">✓ 建议使用</div>
+<ul>
+<li>符合活动规则后领取游戏权益</li>
+<li>经授权验证后查看股东福利等级</li>
+<li>已持股股东福利</li>
+<li>查看公开市场信息</li>
+<li>自主决定是否交易</li>
+<li>不构成投资建议</li>
+<li>具体规则以最终活动条款为准</li>
+</ul>
+</div>
+<div>
+<div class="col-title" style="color:#c5221f">✗ 建议避免</div>
+<ul>
+<li>买 CTW 股票即送奖励</li>
+<li>保证收益</li>
+<li>股价即将上涨</li>
+<li>官方推荐买入 CTW</li>
+<li>持仓越多奖励越高</li>
+</ul>
+</div>
+</div>
+
+<div class="doc-footer">
+BIT x CTW/G123 Cooperation Proposal — Plan 2: Joint Verification Activity<br>
+2026-05-05 · Confidential
+</div>
+
+</div>
+</body>
+</html>

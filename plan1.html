@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIT x CTW/G123 — Plan 1: Ad Cooperation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#f7f7f8;color:#1d1d1f;line-height:1.75;-webkit-font-smoothing:antialiased}
+.doc{max-width:780px;margin:0 auto;padding:48px 56px}
+@media(max-width:640px){.doc{padding:28px 20px}}
+
+/* Header */
+.doc-header{text-align:center;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid #e5e5e5}
+.doc-header .logo{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:#86868b;margin-bottom:20px}
+.doc-header h1{font-size:1.65rem;font-weight:700;color:#1d1d1f;line-height:1.3;margin-bottom:4px}
+.doc-header h1 em{font-style:normal;font-weight:400;font-size:1.1rem;color:#86868b;display:block;margin-top:6px}
+.doc-header .sub{font-size:.95rem;color:#86868b;margin-top:4px}
+.doc-header .date{font-size:.8rem;color:#afafaf;margin-top:12px}
+
+/* Sections */
+h2{font-size:1.05rem;font-weight:700;color:#1d1d1f;margin:36px 0 14px;padding-bottom:8px;border-bottom:1px solid #eaeaea;counter-increment:sec}
+h2::before{content:counter(sec) ". ";color:#86868b;font-weight:400}
+body{counter-reset:sec}
+h2 .en{font-weight:400;font-size:.85rem;color:#86868b;margin-left:8px}
+h3{font-size:.95rem;font-weight:600;color:#1d1d1f;margin:20px 0 8px}
+h3 .en{font-weight:400;font-size:.82rem;color:#86868b;margin-left:6px}
+p{margin:8px 0;font-size:.9rem;color:#333}
+ul{margin:8px 0 8px 20px}
+li{margin:5px 0;font-size:.9rem;color:#333;list-style:none;position:relative;padding-left:16px}
+li::before{content:"·";position:absolute;left:0;color:#86868b;font-weight:700}
+ol{margin:8px 0 8px 24px}
+ol li{list-style:decimal;padding-left:8px}
+ol li::before{display:none}
+
+/* Cards */
+.card-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:18px 20px}
+.card strong{display:block;font-size:.88rem;margin-bottom:4px;color:#1d1d1f}
+.card span{font-size:.82rem;color:#666}
+
+/* Tags */
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tag{display:inline-block;padding:4px 12px;border-radius:6px;font-size:.78rem;font-weight:500}
+.tag-blue{background:#e8f0fe;color:#1a73e8}
+.tag-green{background:#e6f4ea;color:#137333}
+.tag-red{background:#fce8e6;color:#c5221f}
+.tag-gray{background:#f1f3f4;color:#666}
+
+/* Highlight box */
+.box{background:#f9f9fb;border:1px solid #e8e8ed;border-radius:10px;padding:20px 24px;margin:14px 0;font-size:.88rem;color:#444;line-height:1.8}
+.box.warn{background:#fffbf0;border-color:#f5e6c8}
+
+/* Two columns */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:14px 0}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.col-title{font-weight:700;font-size:.88rem;margin-bottom:8px}
+
+/* Table */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.85rem}
+th{background:#f5f5f7;padding:10px 14px;text-align:left;font-weight:600;border-bottom:2px solid #ddd;font-size:.82rem}
+td{padding:10px 14px;border-bottom:1px solid #eee;vertical-align:top}
+
+/* Footer */
+.doc-footer{text-align:center;margin-top:48px;padding-top:24px;border-top:1px solid #e5e5e5;font-size:.75rem;color:#afafaf}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<div class="doc-header">
+<div class="logo">BIT × CTW / G123</div>
+<h1>合作页面方案一：广告合作快速上线版<span class="en">Plan 1: Ad Cooperation — Quick Launch</span></h1>
+<div class="date">2026-05-05</div>
+</div>
+
+<h2>方案定位 <span class="en">Positioning</span></h2>
+<p>本方案用于 BIT 与 CTW/G123 合作的第一阶段快速上线。页面性质为 BIT 交易服务介绍页 / CTW-G123 流量合作广告页，由 CTW/G123 提供站内资源位，BIT 承接落地页、账户入口、风险披露与后续转化。</p>
+<p>该版本不设置 CTW 股票持仓门槛，不涉及 G123 游戏权益发放，不需要双方先完成账户授权、持仓核验或奖励接口联调。双方只需确认基础品牌素材、跳转入口、风险披露与渠道统计方式，即可先行上线测试。</p>
+
+<h2>合作目标 <span class="en">Objectives</span></h2>
+<ul>
+<li>通过 G123 玩家流量提升 BIT 品牌认知、注册、KYC 与账户激活</li>
+<li>为后续更完整的 BIT x CTW/G123 联名活动积累转化数据</li>
+<li>以广告合作形式先建立双方合作入口，降低首期上线复杂度</li>
+<li>为 CTW/G123 用户提供了解 BIT 账户服务与公开市场信息的官方入口</li>
+</ul>
+
+<h2>用户路径 <span class="en">User Journey</span></h2>
+<ol>
+<li>用户在 G123 游戏首页、登录弹窗、站内信或活动入口看到 BIT 合作广告</li>
+<li>用户点击后进入 BIT 合作落地页</li>
+<li>用户了解 BIT 服务、支持地区、账户流程、风险披露与公开市场信息</li>
+<li>用户自主选择是否注册、登录、开户或继续了解相关产品</li>
+<li>BIT 与 CTW/G123 通过渠道参数统计曝光、点击、注册、KYC、入金和账户激活效果</li>
+</ol>
+
+<h2>页面主标题建议 <span class="en">Headline Options</span></h2>
+<h3>推荐标题 <span class="en">Recommended</span></h3>
+<p style="font-size:1.05rem;font-weight:600;color:#1d1d1f">用 BIT 关注全球市场与数字资产机会<br><span style="font-weight:400;font-size:.85rem;color:#86868b">Explore Global Markets &amp; Digital Asset Opportunities with BIT</span></p>
+<h3>备选标题 <span class="en">Alternatives</span></h3>
+<ul>
+<li>BIT 交易服务现已面向 G123 用户开放了解</li>
+<li>从 G123 到全球市场：了解 BIT 账户与交易服务</li>
+<li>G123 用户专属入口：了解 BIT</li>
+</ul>
+
+<h2>首屏内容 <span class="en">Above the Fold</span></h2>
+<h3>Headline</h3>
+<p style="font-weight:600">用 BIT 关注全球市场与数字资产机会</p>
+<h3>Subheadline</h3>
+<p>BIT（原 Matrixport）是一家数字金融基础设施与服务平台，提供交易、托管、资产与财富管理、流动性及融资等相关服务。G123 用户可通过本页面了解 BIT 的账户服务、市场信息工具、支持地区与风险披露。</p>
+<h3>CTA 按钮 <span class="en">Call to Action</span></h3>
+<div class="tag-row">
+<span class="tag tag-blue">了解 BIT</span>
+<span class="tag tag-blue">前往 BIT 开户/登录</span>
+<span class="tag tag-gray">查看风险提示</span>
+</div>
+<h3>首屏标签 <span class="en">Badges</span></h3>
+<div class="tag-row">
+<span class="tag tag-gray">Sponsored by BIT</span>
+<span class="tag tag-gray">Information Only</span>
+<span class="tag tag-gray">Not Investment Advice</span>
+</div>
+
+<h2>页面模块 <span class="en">Page Modules</span></h2>
+
+<h3>模块一：了解 BIT <span class="en">About BIT</span></h3>
+<p>BIT（原 Matrixport）自 2019 年成立以来，持续建设面向现代投资者的数字金融基础设施。品牌升级为 BIT 后，平台继续围绕交易、托管、资产与财富管理、流动性、融资及相关金融服务进行建设。</p>
+<div class="card-row">
+<div class="card"><strong>账户与交易服务</strong><span>为用户提供账户开通、市场查看与交易相关服务入口</span></div>
+<div class="card"><strong>多元资产服务能力</strong><span>覆盖数字资产、公开市场及相关金融基础设施服务</span></div>
+<div class="card"><strong>风险披露与用户自主决策</strong><span>所有市场参与行为均由用户在充分理解风险后自主决定</span></div>
+</div>
+
+<h3>模块二：G123 用户可以通过本页完成什么 <span class="en">What G123 Users Can Do</span></h3>
+<p>本页面为 G123 用户提供了解 BIT 的官方入口。用户可查看 BIT 账户流程、支持地区、风险披露、费用说明及公开市场信息，并自主决定是否继续注册或使用相关服务。</p>
+<div class="card-row">
+<div class="card"><strong>创建或登录 BIT 账户</strong><span>了解账户开通流程及所在地区支持情况</span></div>
+<div class="card"><strong>查看市场与产品信息</strong><span>关注公开市场信息、产品说明与风险提示</span></div>
+<div class="card"><strong>自主决定是否交易</strong><span>任何开户、入金或交易行为均由用户基于自身判断完成</span></div>
+</div>
+
+<h3>模块三：CTW/G123 公开信息入口 <span class="en">CTW/G123 Public Info</span></h3>
+<p>CTW Cayman（Nasdaq: CTW）运营 G123.jp 平台，向全球玩家提供基于动漫 IP 的 H5 游戏。用户可通过 CTW 官方网站、Nasdaq 页面或 SEC 文件了解 CTW 的公开披露信息。</p>
+<div class="tag-row">
+<span class="tag tag-blue">查看 CTW 官方信息</span>
+<span class="tag tag-blue">查看 Nasdaq CTW 页面</span>
+<span class="tag tag-blue">查看 SEC 披露</span>
+</div>
+<p style="font-size:.82rem;color:#86868b">该模块仅作为公开信息入口，不包含交易建议或投资推荐。</p>
+
+<h3>模块四：风险提示 <span class="en">Risk Disclosure</span></h3>
+<div class="box warn">
+<p>本页面仅用于介绍 BIT 服务及一般市场信息，不构成证券、数字资产、投资、税务或法律建议。股票、数字资产及其他金融产品价格可能大幅波动，用户可能损失部分或全部本金。任何开户、入金、持仓或交易行为均由用户自行决定，并受 BIT 平台条款、适用法律法规及所在地区可用性限制约束。</p>
+</div>
+
+<h3>模块五：页尾 CTA <span class="en">Footer CTA</span></h3>
+<p><strong>准备了解 BIT？</strong></p>
+<p>通过 BIT 官方入口查看账户服务、支持地区、费用、风险披露和产品可用性。请在充分理解风险后独立决策。</p>
+<div class="tag-row">
+<span class="tag tag-blue">前往 BIT</span>
+<span class="tag tag-gray">阅读风险披露</span>
+</div>
+
+<h2>CTW/G123 资源位文案建议 <span class="en">Placement Copy</span></h2>
+<div class="cols">
+<div>
+<div class="col-title">首页 Banner</div>
+<p><strong>标题：</strong>BIT 交易服务介绍</p>
+<p><strong>副标题：</strong>G123 用户可通过官方入口了解 BIT 账户与市场信息服务</p>
+<p><strong>按钮：</strong>了解更多</p>
+<p><strong>角标：</strong>Sponsored by BIT</p>
+</div>
+<div>
+<div class="col-title">登录弹窗</div>
+<p><strong>标题：</strong>了解 BIT</p>
+<p><strong>正文：</strong>BIT（原 Matrixport）现提供数字金融基础设施与交易相关服务。点击查看账户服务、支持地区与风险提示。</p>
+<p><strong>按钮：</strong>前往了解</p>
+</div>
+</div>
+<div class="box">
+<div class="col-title">游戏内邮箱 / 站内信</div>
+<p><strong>标题：</strong>来自 BIT 的服务介绍</p>
+<p><strong>正文：</strong>G123 用户现在可以通过官方入口了解 BIT。请注意，相关信息不构成投资建议，任何交易决策均应由用户自主作出。</p>
+<p><strong>按钮：</strong>查看详情</p>
+</div>
+
+<h2>首期上线范围 <span class="en">Phase 1 Scope</span></h2>
+<div class="cols">
+<div>
+<div class="col-title" style="color:#137333">✓ 包含</div>
+<ul>
+<li>G123 侧 Banner、弹窗、站内信或活动入口</li>
+<li>BIT 合作落地页</li>
+<li>BIT 注册 / 登录 / 下载 / 开户入口</li>
+<li>风险披露、服务条款、隐私政策与地区限制说明</li>
+<li>渠道参数及基础转化数据统计</li>
+</ul>
+</div>
+<div>
+<div class="col-title" style="color:#c5221f">✗ 暂不包含</div>
+<ul>
+<li>CTW 股票持仓门槛</li>
+<li>G123 游戏 credit 或道具发放</li>
+<li>BIT 与 G123 双账号绑定</li>
+<li>CTW 持仓核验</li>
+<li>分层股东福利</li>
+<li>双方奖励发放接口</li>
+</ul>
+</div>
+</div>
+
+<h2>数据指标 <span class="en">Metrics</span></h2>
+<div class="tag-row">
+<span class="tag tag-gray">G123 资源位曝光量</span>
+<span class="tag tag-gray">点击量与 CTR</span>
+<span class="tag tag-gray">BIT 落地页访问量</span>
+<span class="tag tag-gray">BIT 注册数</span>
+<span class="tag tag-gray">KYC 发起/完成数</span>
+<span class="tag tag-gray">首次入金/激活数</span>
+<span class="tag tag-gray">各资源位转化效果</span>
+</div>
+
+<h2>双方需确认事项 <span class="en">Action Items</span></h2>
+<div class="cols">
+<div>
+<div class="col-title">CTW/G123 侧</div>
+<ul>
+<li>可提供的资源位类型、上线时间与展示频次</li>
+<li>G123 页面中可使用的 BIT 品牌露出形式</li>
+<li>CTW/G123 品牌素材与公开信息入口</li>
+<li>是否需要多语言版本（繁中/英/日）</li>
+<li>资源位点击后的跳转方式及埋点要求</li>
+</ul>
+</div>
+<div>
+<div class="col-title">BIT 侧</div>
+<ul>
+<li>合作落地页 URL</li>
+<li>BIT logo、品牌文案、账户入口与风险披露链接</li>
+<li>渠道统计参数与数据回传方式</li>
+<li>目标地区账户服务可用性说明</li>
+<li>用户注册、KYC、入金及后续转化统计口径</li>
+</ul>
+</div>
+</div>
+
+<h2>建议上线节奏 <span class="en">Rollout Plan</span></h2>
+<table>
+<tr><th>Step</th><th>内容</th></tr>
+<tr><td><strong>第 1 步</strong><br>素材确认</td><td>双方确认 logo、页面主视觉、资源位文案、风险披露与跳转链接</td></tr>
+<tr><td><strong>第 2 步</strong><br>页面上线</td><td>BIT 完成落地页，CTW/G123 配置 Banner、弹窗或站内信入口</td></tr>
+<tr><td><strong>第 3 步</strong><br>小流量测试</td><td>先选择一个地区或部分资源位测试 3-7 天，观察点击、注册和 KYC 转化</td></tr>
+<tr><td><strong>第 4 步</strong><br>扩大投放</td><td>根据首期数据优化资源位、文案和落地页结构，再扩大到更多 G123 流量入口</td></tr>
+</table>
+
+<h2>合规表达建议 <span class="en">Compliance Language</span></h2>
+<div class="cols">
+<div>
+<div class="col-title" style="color:#137333">✓ 建议使用</div>
+<ul>
+<li>了解 BIT</li>
+<li>查看公开市场信息</li>
+<li>自主决定是否交易</li>
+<li>不构成投资建议</li>
+<li>服务可用性受地区及平台规则限制</li>
+</ul>
+</div>
+<div>
+<div class="col-title" style="color:#c5221f">✗ 建议避免</div>
+<ul>
+<li>买 CTW 股票即送奖励</li>
+<li>保证收益</li>
+<li>股价即将上涨</li>
+<li>官方推荐买入 CTW</li>
+<li>持仓越多奖励越高</li>
+</ul>
+</div>
+</div>
+
+<div class="doc-footer">
+BIT x CTW/G123 Cooperation Proposal — Plan 1: Ad Cooperation Quick Launch<br>
+2026-05-05 · Confidential
+</div>
+
+</div>
+</body>
+</html>
